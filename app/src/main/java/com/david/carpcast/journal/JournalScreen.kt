@@ -166,6 +166,7 @@ fun JournalHost(store: FieldStore, snapshotId: String?, onBack: () -> Unit, ioDi
                     }
                     else -> {
                         Text(stringResource(R.string.field_journal_intro), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        JournalStatisticsCard(sessions)
                         Button(onClick = { editingSession = null; seed = null; editing = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), enabled = !busy) {
                             Icon(Icons.Default.Add, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.field_new_session))
                         }
@@ -323,6 +324,9 @@ private fun SessionDetail(session: FishingSession, enabled: Boolean, onHistory: 
     session.catches.sortedBy { it.atMs }.forEach { record -> FieldCard {
         Text("${speciesName(record.species)} · ${formatMoment(record.atMs)}", style = MaterialTheme.typography.titleSmall)
         record.weightKg?.let { Text(stringResource(R.string.field_weight_value, it)) }
+        record.lengthCm?.let { Text(stringResource(R.string.v3_length_value, it)) }
+        if (record.bait.isNotBlank()) Text(stringResource(R.string.v3_bait_value, record.bait))
+        if (record.technique.isNotBlank()) Text(stringResource(R.string.v3_technique_value, record.technique))
         if (record.notes.isNotBlank()) Text(record.notes)
         HorizontalDivider()
         CatchForecastDetails(session, record)
@@ -361,6 +365,9 @@ private fun CatchForm(session: FishingSession, enabled: Boolean, onDismiss: () -
     val context = LocalContext.current
     var species by rememberSaveable { mutableStateOf(session.targetSpecies) }
     var weight by rememberSaveable { mutableStateOf("") }
+    var length by rememberSaveable { mutableStateOf("") }
+    var bait by rememberSaveable { mutableStateOf("") }
+    var technique by rememberSaveable { mutableStateOf("") }
     var notes by rememberSaveable { mutableStateOf("") }
     var invalid by remember { mutableStateOf(false) }
     Text(stringResource(R.string.field_add_catch), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -377,6 +384,13 @@ private fun CatchForm(session: FishingSession, enabled: Boolean, onDismiss: () -
             }, enabled = enabled) { Text(stringResource(R.string.field_open_clock)) }
             OutlinedTextField(weight, { weight = it }, keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal), label = { Text(stringResource(R.string.field_weight)) }, singleLine = true)
             OutlinedTextField(notes, { notes = it }, label = { Text(stringResource(R.string.field_notes)) })
+            OutlinedTextField(length, { length = it }, enabled = enabled, singleLine = true,
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal),
+                label = { Text(stringResource(R.string.v3_length)) }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(bait, { bait = it.take(120) }, enabled = enabled, singleLine = true,
+                label = { Text(stringResource(R.string.v3_bait)) }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(technique, { technique = it.take(120) }, enabled = enabled, singleLine = true,
+                label = { Text(stringResource(R.string.v3_technique)) }, modifier = Modifier.fillMaxWidth())
             if (invalid) Text(stringResource(R.string.field_invalid_catch), color = MaterialTheme.colorScheme.error)
     }
     Button(onClick = {
@@ -384,8 +398,10 @@ private fun CatchForm(session: FishingSession, enabled: Boolean, onDismiss: () -
         val at = if (clock == null) null else if (local.toLocalDate() == sessionDay && time.trim() == defaultTime) defaultAt
             else sessionDay.atTime(clock).atZone(zone).toInstant().toEpochMilli()
         val kg = weight.replace(',', '.').toDoubleOrNull()
-        if (at == null || weight.isNotBlank() && kg == null) { invalid = true; return@Button }
-        val record = CatchRecord(atMs = at, species = species, weightKg = kg, notes = notes.trim())
+        val cm = length.replace(',', '.').toDoubleOrNull()
+        if (at == null || weight.isNotBlank() && kg == null || length.isNotBlank() && cm == null) { invalid = true; return@Button }
+        val record = CatchRecord(atMs = at, species = species, weightKg = kg, notes = notes.trim(),
+            lengthCm = cm, bait = bait.trim(), technique = technique.trim())
         if (runCatching { session.copy(catches = session.catches + record).validate() }.isSuccess) onSave(record) else invalid = true
     }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.field_catch_save)) }
     TextButton(onClick = onDismiss, enabled = enabled) { Text(stringResource(R.string.field_cancel)) }

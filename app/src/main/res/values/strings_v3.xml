@@ -1,0 +1,20 @@
+<resources>
+    <string name="v3_statistics">Your fishing diary at a glance</string>
+    <string name="v3_statistics_summary">%1$d sessions · %2$d catches · %3$d sessions without catches</string>
+    <string name="v3_recorded_weight">Recorded weight: %1$.2f kg (%2$d weighed catches)</string>
+    <string name="v3_largest_catch">Largest recorded catch: %1$.2f kg</string>
+    <string name="v3_show_statistics">View statistics</string>
+    <string name="v3_hide_statistics">Hide statistics</string>
+    <string name="v3_statistics_hint">Counts of recorded catches. These do not measure success rates or identify the best conditions: fishing hours and sessions without catches also matter.</string>
+    <string name="v3_by_species">Catches by species</string>
+    <string name="v3_by_month">Catches by month</string>
+    <string name="v3_by_hour">Catches by hour</string>
+    <string name="v3_by_bait">Catches by bait or lure</string>
+    <string name="v3_by_technique">Catches by technique</string>
+    <string name="v3_length">Length in cm (optional)</string>
+    <string name="v3_bait">Bait or lure (optional)</string>
+    <string name="v3_technique">Technique (optional)</string>
+    <string name="v3_length_value">Length: %1$.1f cm</string>
+    <string name="v3_bait_value">Bait or lure: %1$s</string>
+    <string name="v3_technique_value">Technique: %1$s</string>
+</resources>

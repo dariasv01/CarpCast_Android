@@ -1,0 +1,20 @@
+<resources>
+    <string name="v3_statistics">Tu diario de pesca de un vistazo</string>
+    <string name="v3_statistics_summary">%1$d jornadas · %2$d capturas · %3$d jornadas sin capturas</string>
+    <string name="v3_recorded_weight">Peso registrado: %1$.2f kg (%2$d capturas pesadas)</string>
+    <string name="v3_largest_catch">Mayor captura registrada: %1$.2f kg</string>
+    <string name="v3_show_statistics">Ver estadísticas</string>
+    <string name="v3_hide_statistics">Ocultar estadísticas</string>
+    <string name="v3_statistics_hint">Recuento de capturas registradas. No mide tasas de éxito ni identifica las mejores condiciones: también importan las horas pescadas y las jornadas sin capturas.</string>
+    <string name="v3_by_species">Capturas por especie</string>
+    <string name="v3_by_month">Capturas por mes</string>
+    <string name="v3_by_hour">Capturas por hora</string>
+    <string name="v3_by_bait">Capturas por cebo o señuelo</string>
+    <string name="v3_by_technique">Capturas por técnica</string>
+    <string name="v3_length">Longitud en cm (opcional)</string>
+    <string name="v3_bait">Cebo o señuelo (opcional)</string>
+    <string name="v3_technique">Técnica (opcional)</string>
+    <string name="v3_length_value">Longitud: %1$.1f cm</string>
+    <string name="v3_bait_value">Cebo o señuelo: %1$s</string>
+    <string name="v3_technique_value">Técnica: %1$s</string>
+</resources>

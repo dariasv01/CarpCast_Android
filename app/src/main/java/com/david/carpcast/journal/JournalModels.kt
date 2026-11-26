@@ -9,7 +9,10 @@ data class CatchRecord(
     val atMs: Long = System.currentTimeMillis(),
     val species: String = "carp",
     val weightKg: Double? = null,
-    val notes: String = ""
+    val notes: String = "",
+    val lengthCm: Double? = null,
+    val bait: String = "",
+    val technique: String = ""
 )
 
 data class FishingSession(
@@ -52,6 +55,8 @@ data class FishingSession(
             require(it.atMs <= System.currentTimeMillis())
             require(it.atMs >= startedAtMs && (endedAtMs == null || it.atMs <= endedAtMs))
             require(it.weightKg == null || it.weightKg.isFinite() && it.weightKg > 0.0)
+            require(it.lengthCm == null || it.lengthCm.isFinite() && it.lengthCm > 0.0)
+            require(it.bait.length <= 120 && it.technique.length <= 120)
         }
     }
 }
