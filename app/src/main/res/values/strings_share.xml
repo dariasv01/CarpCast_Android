@@ -1,0 +1,18 @@
+<resources>
+    <string name="share_forecast">Share forecast</string>
+    <string name="share_historical">Historical reconstruction</string>
+    <string name="share_preview">Preview before sharing</string>
+    <string name="share_location">Include location</string>
+    <string name="share_no_location">No coordinates saved for this forecast.</string>
+    <string name="share_score">Activity index: %1$s/100</string>
+    <string name="share_windows">Recommended time windows</string>
+    <string name="share_temperature">Temperature: %1$.1f–%2$.1f °C</string>
+    <string name="share_rain">Precipitation in covered hours: %1$.1f mm</string>
+    <string name="share_wind">Maximum wind: %1$.0f km/h</string>
+    <string name="share_hours">Data covering %1$d hours</string>
+    <string name="share_updated">Updated: %1$s</string>
+    <string name="share_hint">Indicative forecast. Does not guarantee catches.</string>
+    <string name="share_history_note">Historical reconstruction, not a forecast issued before the trip. Does not guarantee catches.</string>
+    <string name="share_send">Share</string>
+    <string name="share_error">Could not prepare the card. Try again.</string>
+</resources>

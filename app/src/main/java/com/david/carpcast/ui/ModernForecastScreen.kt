@@ -82,7 +82,9 @@ fun ModernForecastScreen(
     generatedAt: String = "",
     speciesId: String = "carp",
     cached: Boolean = false,
-    onRecord: () -> Unit = {}
+    onRecord: () -> Unit = {},
+    shareLocation: com.david.carpcast.model.LocationModel? = null,
+    historical: Boolean = false
 ) {
     val selectedDate = rememberSaveable { mutableStateOf(selectedDay?.generatedAt ?: forecast.generatedAt) }
     val now = androidx.compose.runtime.produceState(System.currentTimeMillis()) {
@@ -112,6 +114,10 @@ fun ModernForecastScreen(
             item { HeroCard(currentForecast) }
             item { WeatherDayCard(currentForecast) }
             item { PrimeWindowCompact(currentForecast) }
+            item { ForecastShareButton(com.david.carpcast.journal.SharedForecast(
+                currentForecast.generatedAt, speciesId, generatedAt, currentForecast.dayAvg,
+                if (historical) ForecastWindows.upcoming(currentForecast.hourly, 0L) else windows,
+                currentForecast.hourly, shareLocation, historical), enabled = !isLoadingState.value) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     androidx.compose.material3.Button(onClick = onRecord, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), enabled = !isLoadingState.value) {

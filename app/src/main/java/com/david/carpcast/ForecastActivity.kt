@@ -64,6 +64,8 @@ class ForecastActivity : ComponentActivity() {
         val cachedState = mutableStateOf(intent.getBooleanExtra(EXTRA_USE_CACHE, false) || (json.isBlank() && snapshotId == null))
         val generatedState = mutableStateOf("")
         val speciesState = mutableStateOf("carp")
+        val shareLocationState = mutableStateOf<com.david.carpcast.model.LocationModel?>(null)
+        val historicalState = mutableStateOf(false)
         val forecastState: MutableState<SimpleForecast?> = mutableStateOf(null)
         val loadingState = mutableStateOf(false)
 
@@ -98,6 +100,9 @@ class ForecastActivity : ComponentActivity() {
                     val root = JSONObject(json)
                     generatedState.value = root.optString("generatedAt")
                     speciesState.value = root.optString("species", "carp")
+                    shareLocationState.value = if (root.has("lat") && root.has("lon"))
+                        com.david.carpcast.model.LocationModel(result.second.locationName, root.optDouble("lat"), root.optDouble("lon")) else null
+                    historicalState.value = root.optString("source") == "historical_reanalysis"
                     // Keep large payloads in the private cache instead of growing activity state.
                     intent.removeExtra(EXTRA_FORECAST_JSON)
                     forecastState.value = result.second
@@ -119,6 +124,7 @@ class ForecastActivity : ComponentActivity() {
                     ModernForecastScreen(forecast = model, onBack = { finish() },
                         onRefresh = { load(true) }, isLoadingState = loadingState,
                         generatedAt = generatedState.value, speciesId = speciesState.value, cached = cachedState.value,
+                        shareLocation = shareLocationState.value, historical = historicalState.value,
                         onRecord = {
                             val snapshotJson = json
                             lifecycleScope.launch {

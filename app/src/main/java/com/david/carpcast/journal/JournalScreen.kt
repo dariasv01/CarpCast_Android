@@ -316,6 +316,8 @@ private fun SessionDetail(session: FishingSession, enabled: Boolean, onHistory: 
         OutlinedButton(onClick = onEdit, enabled = enabled) { Text(stringResource(R.string.field_edit_session)) }
     }
     SessionMap(session)
+    val shareForecast = remember(session) { sessionSharedForecast(session) }
+    shareForecast?.let { ForecastShareButton(it, enabled) }
     if (session.needsHistoricalForecast()) FieldCard {
         Text(stringResource(R.string.field_history_note), style = MaterialTheme.typography.bodySmall)
         OutlinedButton(onClick = onHistory, enabled = enabled) { Text(stringResource(R.string.field_history_one)) }

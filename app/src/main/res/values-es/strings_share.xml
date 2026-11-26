@@ -1,0 +1,18 @@
+<resources>
+    <string name="share_forecast">Compartir pronóstico</string>
+    <string name="share_historical">Reconstrucción histórica</string>
+    <string name="share_preview">Vista previa antes de compartir</string>
+    <string name="share_location">Incluir ubicación</string>
+    <string name="share_no_location">No hay coordenadas guardadas para este pronóstico.</string>
+    <string name="share_score">Índice de actividad: %1$s/100</string>
+    <string name="share_windows">Franjas recomendadas</string>
+    <string name="share_temperature">Temperatura: %1$.1f–%2$.1f °C</string>
+    <string name="share_rain">Precipitación en las horas cubiertas: %1$.1f mm</string>
+    <string name="share_wind">Viento máximo: %1$.0f km/h</string>
+    <string name="share_hours">Datos de %1$d horas</string>
+    <string name="share_updated">Actualizado: %1$s</string>
+    <string name="share_hint">Pronóstico orientativo. No garantiza capturas.</string>
+    <string name="share_history_note">Reconstrucción histórica, no es el pronóstico emitido antes de la jornada. No garantiza capturas.</string>
+    <string name="share_send">Compartir</string>
+    <string name="share_error">No se ha podido preparar la tarjeta. Inténtalo de nuevo.</string>
+</resources>
